@@ -349,6 +349,29 @@ function closeForm(v, startX) {
   set(0);
   return { set, go: () => { set(W, "transform .42s cubic-bezier(.4,0,.2,1)"); setTimeout(finish, 430); }, cancel };
 }
+
+// whatisthemood.co.uk opens straight into the WITM form: the ribbon pulls itself across, Back returns to both
+(function autoOpen(){
+  if (host !== "whatisthemood.co.uk") return;
+  if (location.hash && location.hash !== "#home") return;
+  const id = "witm", rib = document.querySelector('.hrib[data-go="' + id + '"]'), sheet = document.getElementById(id);
+  if (!rib || !sheet || matchMedia("(prefers-reduced-motion: reduce)").matches) { location.hash = "#" + id; return; }
+  setTimeout(() => {
+    if (location.hash && location.hash !== "#home") return;
+    const ribs = rib.parentElement, W = window.innerWidth, anchor = rib.getBoundingClientRect().left;
+    ribs.classList.add("touched", "pulling"); rib.classList.add("active"); rib.style.animation = "none";
+    sheet.classList.add("sheet"); sheet.style.transition = rib.style.transition = "none";
+    rib.style.transform = "translateX(0px)"; sheet.style.transform = "translateX(" + (anchor - W) + "px)";
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const D = W + Math.abs(anchor), t = "transform .7s cubic-bezier(.45,0,.2,1)";
+      sheet.style.transition = rib.style.transition = t;
+      rib.style.transform = "translateX(" + D + "px)"; sheet.style.transform = "translateX(" + (anchor + D - W) + "px)";
+      setTimeout(() => { window.__instant = true; location.hash = "#" + id;
+        sheet.classList.remove("sheet"); sheet.style.transform = sheet.style.transition = "";
+        rib.style.transform = rib.style.transition = rib.style.animation = ""; rib.classList.remove("active"); ribs.classList.remove("pulling"); }, 720);
+    }));
+  }, 900);
+})();
 document.querySelectorAll(".backbtn").forEach(b => b.addEventListener("click", e => {
   e.preventDefault(); const c = closeForm(b.closest(".view")); requestAnimationFrame(() => requestAnimationFrame(c.go));
 }));
