@@ -246,7 +246,7 @@ textarea{min-height:96px;resize:vertical}
 <div class="q"><label class="l" for="w9">Roughly how many final images do you need?</label><select id="w9" name="images"><option value="">Choose one</option><option>Up to 10</option><option>10–25</option><option>25–50</option><option>50+</option><option>Not sure</option></select></div>
 <div class="q"><label class="l" for="w10">Inspiration link</label><input id="w10" type="url" name="inspiration" placeholder="https://pinterest.com/..."><div class="err">Enter a full link starting with https://</div></div>
 <div class="q"><label class="l" for="w12">How did you hear about What Is The Mood?</label><select id="w12" name="heard"><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>Word of mouth</option><option>Google</option><option>Other</option></select></div>
-<div class="q consent"><label class="opts" style="display:flex;gap:8px"><input type="checkbox" name="consent" value="Yes" required> I agree to What Is The Mood using these details to reply to my enquiry.</label><div class="err">Please tick to agree</div></div>
+<div class="q consent"><label class="opts" style="display:flex;gap:8px"><input type="checkbox" name="consent" value="Yes" required> I agree to whatisthemood? using these details to reply to my enquiry.</label><div class="err">Please tick to agree</div></div>
 <button class="submit" type="submit">Send booking request</button>
 <p class="formnote" style="color:#6B6478"></p>
 </form>
@@ -352,9 +352,10 @@ function closeForm(v, startX) {
 
 // whatisthemood.co.uk opens straight into the WITM form: the ribbon pulls itself across, Back returns to both
 (function autoOpen(){
-  if (host !== "whatisthemood.co.uk") return;
+  const id = host === "whatisthemood.co.uk" ? "witm" : host === "services.thegrapevinentwrk.co.uk" ? "tgv" : null;
+  if (!id) return;
   if (location.hash && location.hash !== "#home") return;
-  const id = "witm", rib = document.querySelector('.hrib[data-go="' + id + '"]'), sheet = document.getElementById(id);
+  const rib = document.querySelector('.hrib[data-go="' + id + '"]'), sheet = document.getElementById(id);
   if (!rib || !sheet || matchMedia("(prefers-reduced-motion: reduce)").matches) { location.hash = "#" + id; return; }
   setTimeout(() => {
     if (location.hash && location.hash !== "#home") return;
