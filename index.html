@@ -163,7 +163,34 @@ textarea{min-height:96px;resize:vertical}
 .lb.on{display:flex}.lb img{max-width:100vw;max-height:88vh;object-fit:contain;display:block}
 .lb .x{position:absolute;top:14px;right:18px;background:none;border:0;color:#F4F0E8;font:300 30px/1 "DM Sans",Arial;cursor:pointer}
 .lb .n{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:1px;color:#cfc8bd}
-.srow img{cursor:zoom-in}.lw{position:relative;display:block}.lm{position:absolute;right:12px;bottom:10px;font:400 14px/1 "DM Sans",Arial,sans-serif;color:#F4F0E8;letter-spacing:-.1px;pointer-events:none}.lm b{font-weight:700;color:#A8894F;margin-left:1px}</style>
+.srow img{cursor:zoom-in}.lw{position:relative;display:block}.lm{position:absolute;right:12px;bottom:10px;font:400 14px/1 "DM Sans",Arial,sans-serif;color:#F4F0E8;letter-spacing:-.1px;pointer-events:none}.lm b{font-weight:700;color:#A8894F;margin-left:1px}
+/* forms stay laid out off screen, so a pull starts straight away */
+.view:not(.on):not(.sheet){display:block;position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;overflow:hidden;transform:translateX(-200vw);visibility:hidden;pointer-events:none}
+.view.sheet{visibility:visible}
+html{-webkit-tap-highlight-color:transparent}
+.rb h1,.rdesc b,.hero h1,.cl,.sl{-webkit-user-select:none;user-select:none}
+.rdesc .go{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:4px;font-weight:500;font-size:15px;color:inherit}.rdesc .go.tgc{color:#2E3F50}
+/* dropdowns: brand colours, not the phone's blue */
+select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:no-repeat;background-position:right 2px center;background-size:12px;padding-right:22px!important}
+#tgv select{color:#1F2A36;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232E3F50' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center/12px 8px!important}
+#witm select{color:#F4F0E8;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23F4F0E8' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center/12px 8px!important}
+#tgv input[type=checkbox]{accent-color:#2E3F50}#witm input[type=checkbox]{accent-color:#A8894F}
+.formnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* tablets and laptops: everything lines up on one centred column */
+@media (min-width:760px){
+ :root{--side:max(20px,calc((100vw - 900px)/2));--hs:max(24px,calc((100vw - 520px)/2))}
+ .rb{padding-left:var(--hs);padding-right:var(--hs)}
+ .mark{right:var(--hs)}
+ .hribs{margin-left:calc(-1 * var(--hs));margin-right:calc(-1 * var(--hs))}
+ .v-left .hrib{padding-left:calc(var(--hs) + 40px)!important}
+ .rdesc{margin-left:var(--hs)}
+ .rb h1{font-size:56px;max-width:420px}
+ #tgv .hero,#witm .hero,.wrap,.shootline,.gcap{max-width:none;margin:0;padding-left:var(--side);padding-right:var(--side)}
+ .wrap>.panel,.wrap>.thanks{max-width:640px}
+ .covs,.srow{padding-left:var(--side);padding-right:var(--side)}
+ .sl{margin-left:var(--side)}
+}
+</style>
 </head>
 <body>
 
@@ -174,9 +201,9 @@ textarea{min-height:96px;resize:vertical}
 <h1>Shall we get started?</h1>
 <div class="hribs">
 <a class="hrib h-tg" href="#tgv" data-go="tgv" draggable="false"><img src="m/019c7adfea.png" alt="The GrapeVine"><span>services</span></a>
-<div class="rdesc"><b>Business, with better foundations.</b><p>Practical business and operational support. Clearer processes, better organisation and systems that help businesses run more effectively.</p><u class="tgc">Enquire</u></div>
+<div class="rdesc"><b>Business, with better foundations.</b><p>Practical business and operational support. Clearer processes, better organisation and systems that help businesses run more effectively.</p><a class="go tgc" href="#tgv" data-go="tgv">Enquire</a></div>
 <a class="hrib h-wm" href="#witm" data-go="witm" draggable="false"><img src="m/fae69feb1c.png" alt="whatisthemood?"><span>photography</span></a>
-<div class="rdesc"><b>Photography, as captured.</b><p>Unedited photographs. No filters or colour grading. Just the moment, as it was.</p><u>Book a shoot</u></div>
+<div class="rdesc"><b>Photography, as captured.</b><p>Unedited photographs. No filters or colour grading. Just the moment, as it was.</p><a class="go" href="#witm" data-go="witm">Book a shoot</a></div>
 </div>
 </div>
 </div>
@@ -322,11 +349,12 @@ document.querySelectorAll(".hrib").forEach(r => {
     r.style.transform = r.style.transition = r.style.animation = ""; r.classList.remove("active"); ribs.classList.remove("pulling"); };
   const end = e => {
     if (x0 === null) return; const d = dir * (e.clientX - x0); x0 = null;
+    if (!moved) { cancelAnimationFrame(r._raf); r._raf = 0; tidy(); openSheet(r.dataset.go); return; }
     if (d > W() * 0.3 || (d > 30 && vel > 0.5)) {
       lastSheetDir = dir;
-      move(W() + Math.abs(anchor - (dir > 0 ? 0 : W())), "transform .42s cubic-bezier(.22,1.1,.36,1)");
-      setTimeout(() => { window.__instant = true; location.hash = "#" + r.dataset.go; tidy(); }, 440);
-    } else { move(0, "transform .3s ease-in"); setTimeout(tidy, 320); }
+      move(W() + Math.abs(anchor - (dir > 0 ? 0 : W())), "transform .34s cubic-bezier(.22,1,.36,1)");
+      setTimeout(() => { window.__instant = true; location.hash = "#" + r.dataset.go; tidy(); }, 350);
+    } else { move(0, "transform .26s ease-out"); setTimeout(tidy, 270); }
   };
   r.addEventListener("pointerup", end); r.addEventListener("pointercancel", end);
   r.addEventListener("click", e => { if (moved) e.preventDefault(); else { e.preventDefault(); } });
@@ -347,31 +375,35 @@ function closeForm(v, startX) {
     setTimeout(() => { home.classList.remove("on"); v.classList.remove("sheet"); v.style.transform = v.style.transition = "";
       rib.style.transform = rib.style.transition = rib.style.animation = ""; rib.classList.remove("active"); ribs.classList.remove("pulling"); window.scrollTo(0, y); }, 310); };
   set(0);
-  return { set, go: () => { set(W, "transform .42s cubic-bezier(.4,0,.2,1)"); setTimeout(finish, 430); }, cancel };
+  return { set, go: () => { set(W, "transform .34s cubic-bezier(.4,0,.2,1)"); setTimeout(finish, 350); }, cancel };
 }
 
-// whatisthemood.co.uk opens straight into the WITM form: the ribbon pulls itself across, Back returns to both
-(function autoOpen(){
-  const id = host === "whatisthemood.co.uk" ? "witm" : host === "services.thegrapevinentwrk.co.uk" ? "tgv" : null;
-  if (!id) return;
-  if (location.hash && location.hash !== "#home") return;
+// a tap on a ribbon or its link pulls the ribbon across by itself
+let opening = false;
+function openSheet(id){
+  if (opening) return;
   const rib = document.querySelector('.hrib[data-go="' + id + '"]'), sheet = document.getElementById(id);
   if (!rib || !sheet || matchMedia("(prefers-reduced-motion: reduce)").matches) { location.hash = "#" + id; return; }
-  setTimeout(() => {
-    if (location.hash && location.hash !== "#home") return;
-    const ribs = rib.parentElement, W = window.innerWidth, anchor = rib.getBoundingClientRect().left;
-    ribs.classList.add("touched", "pulling"); rib.classList.add("active"); rib.style.animation = "none";
-    sheet.classList.add("sheet"); sheet.style.transition = rib.style.transition = "none";
-    rib.style.transform = "translateX(0px)"; sheet.style.transform = "translateX(" + (anchor - W) + "px)";
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const D = W + Math.abs(anchor), t = "transform .7s cubic-bezier(.45,0,.2,1)";
-      sheet.style.transition = rib.style.transition = t;
-      rib.style.transform = "translateX(" + D + "px)"; sheet.style.transform = "translateX(" + (anchor + D - W) + "px)";
-      setTimeout(() => { window.__instant = true; location.hash = "#" + id;
-        sheet.classList.remove("sheet"); sheet.style.transform = sheet.style.transition = "";
-        rib.style.transform = rib.style.transition = rib.style.animation = ""; rib.classList.remove("active"); ribs.classList.remove("pulling"); }, 720);
-    }));
-  }, 900);
+  opening = true;
+  const ribs = rib.parentElement, W = window.innerWidth, anchor = rib.getBoundingClientRect().left;
+  ribs.classList.add("touched", "pulling"); rib.classList.add("active"); rib.style.animation = "none";
+  sheet.classList.add("sheet"); sheet.style.transition = rib.style.transition = "none";
+  rib.style.transform = "translateX(0px)"; sheet.style.transform = "translateX(" + (anchor - W) + "px)";
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const D = W + Math.abs(anchor), t = "transform .5s cubic-bezier(.45,0,.2,1)";
+    sheet.style.transition = rib.style.transition = t;
+    rib.style.transform = "translateX(" + D + "px)"; sheet.style.transform = "translateX(" + (anchor + D - W) + "px)";
+    setTimeout(() => { window.__instant = true; location.hash = "#" + id;
+      sheet.classList.remove("sheet"); sheet.style.transform = sheet.style.transition = "";
+      rib.style.transform = rib.style.transition = rib.style.animation = ""; rib.classList.remove("active"); ribs.classList.remove("pulling"); opening = false; }, 510);
+  }));
+}
+document.querySelectorAll(".rdesc .go").forEach(a => a.addEventListener("click", e => { e.preventDefault(); openSheet(a.dataset.go); }));
+// the direct domains open straight into their own form; Back returns to both
+(function autoOpen(){
+  const id = host === "whatisthemood.co.uk" ? "witm" : host === "services.thegrapevinentwrk.co.uk" ? "tgv" : null;
+  if (!id || (location.hash && location.hash !== "#home")) return;
+  setTimeout(() => { if (!location.hash || location.hash === "#home") openSheet(id); }, 700);
 })();
 document.querySelectorAll(".backbtn").forEach(b => b.addEventListener("click", e => {
   e.preventDefault(); const c = closeForm(b.closest(".view")); requestAnimationFrame(() => requestAnimationFrame(c.go));
@@ -431,6 +463,20 @@ function check(form) {
   return ok;
 }
 
+function mailLink(form) {
+  const tgv = form.id === "tgv-form", to = tgv ? "thegrapevine.ntwrk@gmail.com" : "whatisthemood0@gmail.com";
+  const lines = [], done = new Set();
+  form.querySelectorAll(".q").forEach(q => {
+    const lab = (q.querySelector("label.l,.l") || {}).textContent; if (!lab || q.classList.contains("consent")) return;
+    const els = [...q.querySelectorAll("input,select,textarea")].filter(el => el.name && !done.has(el));
+    const vals = els.filter(el => el.type === "checkbox" ? el.checked : el.value.trim()).map(el => el.type === "checkbox" ? el.parentElement.textContent.trim() : el.value.trim());
+    els.forEach(el => done.add(el));
+    if (vals.length) { const l = lab.replace(/\s*\*\s*$/, "").trim(); lines.push(l + (/[?:]$/.test(l) ? " " : ": ") + vals.join(", ")); }
+  });
+  const name = (form.querySelector("[name=name]") || {}).value || "";
+  const subject = (tgv ? "Enquiry" : "Booking request") + (name ? " from " + name : "");
+  return "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+}
 document.querySelectorAll("form").forEach(form => {
   form.addEventListener("input", e => { const q = e.target.closest(".q"); if (q) q.classList.remove("bad"); });
   form.addEventListener("change", e => { const q = e.target.closest(".q"); if (q) q.classList.remove("bad"); });
@@ -452,7 +498,9 @@ document.querySelectorAll("form").forEach(form => {
       form.parentElement.querySelector(".thanks").style.display = "block";
     } catch (err) {
       btn.disabled = false; btn.textContent = form.id === "tgv-form" ? "Send enquiry" : "Send booking request";
-      note.textContent = "Sorry, that didn't send. Please try again, or email us directly.";
+      const mail = mailLink(form);
+      note.innerHTML = 'Your email has opened with your details filled in. Just press send. If it didn\u2019t open, <a href="' + mail + '">tap here to email us</a>.';
+      location.href = mail;
     }
   });
 });
