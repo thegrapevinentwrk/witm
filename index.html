@@ -259,6 +259,9 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 .plform .terms{margin:10px 0 4px;font-size:13px;color:#4a4354}.plform .terms summary{cursor:pointer;font-weight:500;color:#2E2936;font-size:14px}
 .plform .terms ol{margin:8px 0 0;padding-left:18px;line-height:1.5}.plform .terms li{margin-bottom:4px}
 #witm .plsh{color-scheme:light}#witm .plform input[type=checkbox]{accent-color:#2E2936}
+.plsep{flex:none;width:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;align-self:stretch}
+.plsep::before,.plsep::after{content:"";flex:1;width:1px;background:rgba(46,41,54,.22)}
+.plsep span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#6B6478}
 </style>
 </head>
 <body>
@@ -621,7 +624,7 @@ Object.entries(PK).forEach(([t,l])=>l.forEach(([big,w,d,pr],i)=>{const id=t+i,c=
  const upd=()=>{const q=cart[id]?cart[id].q:0;c.classList.toggle('in',q>0);c.querySelector('.qty span').textContent=q;sum();};
  c.querySelector('.add').onclick=()=>{cart[id]={label,pr,q:1};if(!order.includes(id))order.push(id);upd();};
  c.querySelectorAll('.qty button').forEach(b=>b.onclick=()=>{cart[id].q+=+b.dataset.d;if(cart[id].q<=0)delete cart[id];upd();});
- c.dataset.t=t;if(i===0)c.classList.add('first');if(i===l.length-1)c.classList.add('last');if(i>0&&i<l.length-1)c.classList.add('mid');document.getElementById('pkall').appendChild(c);}));
+ c.dataset.t=t;if(i===0&&document.querySelector('#pkall .plc')){const sp=document.createElement('div');sp.className='plsep';sp.innerHTML='<span>'+({r:'Reels',p:'Photos'})[t]+'</span>';document.getElementById('pkall').appendChild(sp);}if(i===0)c.classList.add('first');if(i===l.length-1)c.classList.add('last');if(i>0&&i<l.length-1)c.classList.add('mid');document.getElementById('pkall').appendChild(c);}));
 let ex=0,sd=false;
 const exPrice=n=>Math.floor(n/10)*20+Math.min((n%10)*3,20);
 const money=n=>'\u00a3'+n;
