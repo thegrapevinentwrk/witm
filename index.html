@@ -251,6 +251,14 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 #witm .pl .pltabs{margin-top:14px}
 #witm .pl .pllab{margin-top:20px}
 #witm .pl .plnote{margin-top:12px}
+#witm .plform .rq .l{display:block;color:#2E2936!important;font-size:14.5px;font-weight:500;margin-bottom:6px}
+#witm .plform .rd{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#2E2936;padding:7px 0}
+#witm .plform input[type=radio]{accent-color:#2E2936;width:18px;height:18px;margin:0}
+#witm .plform input[name=handle]{width:100%;font:16px 'DM Sans',Arial;color:#2E2936!important;background:#fff!important;border:1px solid rgba(46,41,54,.18)!important;border-radius:12px!important;padding:13px 14px!important}
+#witm .plform .q.bad .err{display:block}
+.plform .terms{margin:10px 0 4px;font-size:13px;color:#4a4354}.plform .terms summary{cursor:pointer;font-weight:500;color:#2E2936;font-size:14px}
+.plform .terms ol{margin:8px 0 0;padding-left:18px;line-height:1.5}.plform .terms li{margin-bottom:4px}
+#witm .plsh{color-scheme:light}#witm .plform input[type=checkbox]{accent-color:#2E2936}
 </style>
 </head>
 <body>
@@ -326,7 +334,23 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 <textarea id="w0" name="packages" hidden></textarea>
 <div class="q"><label class="l" for="w2">Email <span class="req">*</span></label><input id="w2" type="email" name="email" autocomplete="email" required><div class="err">Enter a valid email address</div></div>
 <div class="q"><label class="l" for="w3">Phone number <span class="req">*</span></label><input id="w3" type="tel" name="phone" autocomplete="tel" required><div class="err">Enter your phone number</div></div>
-<div class="q consent"><label class="opts"><input type="checkbox" name="consent" value="Yes" required> I agree to whatisthemood? using these details to reply to my booking.</label><div class="err">Please tick to agree</div></div>
+<div class="q rq" data-group><span class="l">Can I post photos from your shoot on my page? <span class="req">*</span></span>
+<label class="rd"><input type="radio" name="sharing" value="Yes, any photos"> Yes, any photos</label>
+<label class="rd"><input type="radio" name="sharing" value="Faceless photos only"> Faceless photos only (no faces shown)</label>
+<label class="rd"><input type="radio" name="sharing" value="No, keep them private"> No, keep them private</label>
+<div class="err">Please choose one</div></div>
+<div class="q rq" id="tagq" style="display:none"><span class="l">Do you want to be tagged?</span>
+<label class="rd"><input type="radio" name="tag" value="Yes"> Yes, tag me</label>
+<label class="rd"><input type="radio" name="tag" value="No" checked> No, don't tag me</label>
+<input type="text" name="handle" id="w4" placeholder="Your @ on Instagram or TikTok" autocomplete="off" style="display:none;margin-top:8px"></div>
+<details class="terms"><summary>Terms</summary><ol>
+<li>Photos are taken on my phone and are unedited: no filters or colour grading. I may straighten or crop them.</li>
+<li>Your booking is confirmed once the 50% deposit is paid.</li>
+<li>The rest is paid in cash before I send your photos.</li>
+<li>Extra photos are &pound;3 each, or 10 for &pound;20.</li>
+<li>I'll only post photos from your shoot in the way you choose above. Faceless means no faces can be seen.</li>
+</ol></details>
+<div class="q consent"><label class="opts"><input type="checkbox" name="consent" value="Yes" required> I agree to the terms, and to whatisthemood? using these details to reply to my booking.</label><div class="err">Please tick to agree</div></div>
 <button class="submit plgo" type="submit">Book</button>
 <p class="formnote"></p>
 </form>
@@ -500,7 +524,7 @@ window.addEventListener('resize',placeHalves);window.addEventListener('load',pla
 function check(form) {
   let ok = true;
   form.querySelectorAll(".q[data-group]").forEach(q => {
-    const bad = !q.querySelector("input[type=checkbox]:checked");
+    const bad = !q.querySelector("input:checked");
     q.classList.toggle("bad", bad);
     if (bad && ok) { q.querySelector("input").focus(); ok = false; }
   });
@@ -522,9 +546,10 @@ function mailLink(form) {
   const tgv = form.id === "tgv-form", to = tgv ? "thegrapevine.ntwrk@gmail.com" : "whatisthemood0@gmail.com";
   const lines = [], done = new Set();
   form.querySelectorAll(".q").forEach(q => {
-    const lab = (q.querySelector("label.l,.l") || {}).textContent; if (!lab || q.classList.contains("consent")) return;
+    const lab = (q.querySelector("label.l,.l") || {}).textContent; if (!lab || q.classList.contains("consent") || q.style.display === "none") return;
     const els = [...q.querySelectorAll("input,select,textarea")].filter(el => el.name && !done.has(el));
-    const vals = els.filter(el => el.type === "checkbox" ? el.checked : el.value.trim()).map(el => el.type === "checkbox" ? el.parentElement.textContent.trim() : el.value.trim());
+    const tick = el => el.type === "checkbox" || el.type === "radio";
+    const vals = els.filter(el => tick(el) ? el.checked : el.value.trim() && el.offsetParent !== null).map(el => tick(el) ? el.value : el.value.trim());
     els.forEach(el => done.add(el));
     if (vals.length) { const l = lab.replace(/\s*\*\s*$/, "").trim(); lines.push(l + (/[?:]$/.test(l) ? " " : ": ") + vals.join(", ")); }
   });
@@ -622,6 +647,9 @@ function sum(){const L=lines(),pk=L.filter(l=>!['ex','sd','bd'].includes(l.k)),n
 function change(k,d){if(k==='ex')ex=Math.max(0,ex+d);else if(k==='sd')sd=false;else if(cart[k]){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];}sum();}
 document.querySelectorAll('.xq button[data-x]').forEach(b=>b.onclick=()=>change('ex',+b.dataset.d));
 document.getElementById('xsd').onclick=()=>{sd=!sd;sum();};
+const tq=document.getElementById('tagq'),hd=document.getElementById('w4');
+document.querySelectorAll('[name=sharing]').forEach(r=>r.onchange=()=>{tq.style.display=r.value.startsWith('No')?'none':'';});
+document.querySelectorAll('[name=tag]').forEach(r=>r.onchange=()=>{hd.style.display=r.value==='Yes'?'':'none';});
 const sheet=document.getElementById('plsheet');
 document.getElementById('plview').onclick=()=>sheet.classList.add('on');
 document.getElementById('plclose').onclick=()=>sheet.classList.remove('on');
