@@ -273,6 +273,7 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 .bnr .bi{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(.6px) brightness(.74);opacity:0;transition:opacity 1.4s}.bnr .bi.on{opacity:1}
 #witm .hero>img,#witm .bhero>img{width:206px!important;margin:0!important}
 @media (min-width:760px){#witm .bhero{padding-left:var(--side)!important;padding-right:var(--side)!important;min-height:280px}#witm .bhero .backbtn{left:var(--side)!important}}
+#witm .plform select{width:100%;font:16px 'DM Sans',Arial;color:#2E2936!important;background:#fff!important;border:1px solid rgba(46,41,54,.18)!important;border-radius:12px!important;padding:13px 14px!important;-webkit-appearance:none;appearance:none}
 </style>
 </head>
 <body>
@@ -338,7 +339,7 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 <p class="pllab">Extras</p>
 <div class="plex">
 <div class="xr"><span><b>Extra photos</b><i>&pound;3 each, or 10 for &pound;20</i></span><span class="xq"><button type="button" data-x="ex" data-d="-1" aria-label="Fewer extra photos">&minus;</button><em id="xn">0</em><button type="button" data-x="ex" data-d="1" aria-label="More extra photos">+</button></span></div>
-<div class="xr"><span><b>Over 5 hours</b><i>+&pound;10 per extra hour</i></span><span class="xq"><button type="button" data-x="hr" data-d="-1" aria-label="Fewer extra hours">&minus;</button><em id="xh">0</em><button type="button" data-x="hr" data-d="1" aria-label="More extra hours">+</button></span></div>
+<div class="xr"><span><b>Extra hour</b><i>+&pound;30 per hour</i></span><span class="xq"><button type="button" data-x="hr" data-d="-1" aria-label="Fewer extra hours">&minus;</button><em id="xh">0</em><button type="button" data-x="hr" data-d="1" aria-label="More extra hours">+</button></span></div>
 <div class="xr"><span><b>Same day</b><i>+&pound;30</i></span><button type="button" class="xt" id="xsd" aria-pressed="false">Add</button></div>
 <div class="xr"><span><b>Events</b><i>Ask me for a price</i></span><a class="xt" href="mailto:whatisthemood0@gmail.com?subject=Event%20price">Ask me</a></div></div>
 <p class="plnote">50% deposit to book, rest in cash before I send everything.</p>
@@ -349,8 +350,11 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 <textarea id="w0" name="packages" hidden></textarea>
 <div class="q"><label class="l" for="w2">Email <span class="req">*</span></label><input id="w2" type="email" name="email" autocomplete="email" required><div class="err">Enter a valid email address</div></div>
 <div class="q"><label class="l" for="w3">Phone number <span class="req">*</span></label><input id="w3" type="tel" name="phone" autocomplete="tel" required><div class="err">Enter your phone number</div></div>
+<div class="q"><label class="l" for="w5">Type of shoot <span class="req">*</span></label><select id="w5" name="shoot_type" required><option value="">Choose one</option><option>Wedding</option><option>Event</option><option>Portraits &amp; personal branding</option><option>Products &amp; brands</option><option>Architecture &amp; places</option><option>Other</option></select><div class="err">Choose a type of shoot</div></div>
+<div class="q" id="gq" style="display:none"><label class="l" for="w9">Roughly how many guests?</label><input id="w9" type="text" name="guests" inputmode="numeric" autocomplete="off"></div>
 <div class="q"><label class="l" for="w6">Date of the shoot <span class="req">*</span></label><input id="w6" type="text" name="date" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" required oninput="var d=this.value.replace(/\D/g,'').slice(0,8);this.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d"><div class="err">Enter the date</div></div>
 <div class="q"><label class="l" for="w7">Start time</label><input id="w7" type="time" name="time"></div>
+<div class="q"><label class="l" for="w10">Roughly how long do you need me?</label><input id="w10" type="text" name="duration" placeholder="e.g. 3 hours" autocomplete="off"></div>
 <div class="q"><label class="l" for="w8">Location <span class="req">*</span></label><input id="w8" type="text" name="location" placeholder="Area or venue" autocomplete="off" required><div class="err">Enter where the shoot is</div></div>
 <div class="q rq" data-group><span class="l">Can I post photos from your shoot on my page? <span class="req">*</span></span>
 <label class="rd"><input type="radio" name="sharing" value="Yes, any photos"> Yes, any photos</label>
@@ -363,9 +367,11 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 <input type="text" name="handle" id="w4" placeholder="Your @ on Instagram or TikTok" autocomplete="off" style="display:none;margin-top:8px"></div>
 <details class="terms"><summary>Terms</summary><ol>
 <li>Photos are taken on my phone and are unedited: no filters or colour grading. I may straighten or crop them.</li>
-<li>Your booking is confirmed once the 50% deposit is paid.</li>
+<li>Your date is only held for you once the 50% deposit has been paid.</li>
 <li>The rest is paid in cash before I send your photos.</li>
 <li>Extra photos are &pound;3 each, or 10 for &pound;20.</li>
+<li>Shoots are based in Manchester. If you&rsquo;re further out, I&rsquo;ll add a travel cost and let you know before you pay anything.</li>
+<li>Each package covers the time shown. Photo numbers are a maximum, not a promise, as it depends on the shoot.</li>
 <li>I'll only post photos from your shoot in the way you choose above. Faceless means no faces can be seen.</li>
 </ol></details>
 <div class="q consent"><label class="opts"><input type="checkbox" name="consent" value="Yes" required> I agree to the terms, and to whatisthemood? using these details to reply to my booking.</label><div class="err">Please tick to agree</div></div>
@@ -629,7 +635,7 @@ lb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
 lb.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null;});
 })();
 </script><script>
-(()=>{const PK={p:[['25','photos','',40],['50','photos','',70],['100','photos','',115]],
+(()=>{const PK={p:[['30','minutes','Mini shoot \u00b7 up to 25 photos',40],['1','hour','Up to 50 photos',70],['2','hours','Up to 100 photos',115],['4','hours','Half day \u00b7 up to 200 photos',220],['8','hours','Full day \u00b7 up to 300 photos',320]],
 r:[['1','reel','Up to 30 seconds',60],['1','reel','Up to 60 seconds',80],['3','reels','Up to 30 seconds each',160]],
 v:[['1\u20132','minute video','',100],['3\u20135','minute video','',180]],
 };
@@ -646,9 +652,9 @@ const exPrice=n=>Math.floor(n/10)*20+Math.min((n%10)*3,20);
 const money=n=>'\u00a3'+n;
 function lines(){const ids=order.filter(k=>cart[k]),L=ids.map(k=>({k,label:cart[k].label,q:cart[k].q,each:cart[k].pr,tot:cart[k].q*cart[k].pr}));
  const bs=bundle();if(bs.save)L.push({k:'bd',label:bs.label,q:1,tot:-bs.save});
- if(ex)L.push({k:'ex',label:'Extra photos',q:ex,tot:exPrice(ex)});if(hr)L.push({k:'hr',label:'Extra hours (over 5)',q:hr,tot:hr*10});if(sd)L.push({k:'sd',label:'Same day',q:1,tot:30});return L;}
+ if(ex)L.push({k:'ex',label:'Extra photos',q:ex,tot:exPrice(ex)});if(hr)L.push({k:'hr',label:'Extra hour',q:hr,tot:hr*30});if(sd)L.push({k:'sd',label:'Same day',q:1,tot:30});return L;}
 function bundle(){const q=k=>cart[k]?cart[k].q:0;let r=q('r0'),save=0,parts=[];
- [['p2',2,45,'100 photos + 2 reels'],['p1',1,30,'50 photos + 1 reel'],['p0',1,25,'25 photos + 1 reel']].forEach(([k,need,off,name])=>{let n=Math.min(q(k),Math.floor(r/need));if(n){r-=n*need;save+=n*off;parts.push((n>1?n+' \u00d7 ':'')+name);}});
+ [['p2',2,45,'2 hours + 2 reels'],['p1',1,30,'1 hour + 1 reel'],['p0',1,25,'Mini shoot + 1 reel']].forEach(([k,need,off,name])=>{let n=Math.min(q(k),Math.floor(r/need));if(n){r-=n*need;save+=n*off;parts.push((n>1?n+' \u00d7 ':'')+name);}});
  return {save,label:'Bundle saving ('+parts.join(', ')+')'};}
 function sum(){const L=lines(),pk=L.filter(l=>!['ex','sd','bd','hr'].includes(l.k)),n=pk.reduce((a,l)=>a+l.q,0),t=L.reduce((a,l)=>a+l.tot,0);
  bag.classList.toggle('show',L.length>0&&witm.classList.contains('on'));
@@ -666,6 +672,7 @@ function sum(){const L=lines(),pk=L.filter(l=>!['ex','sd','bd','hr'].includes(l.
 function change(k,d){if(k==='hr')hr=Math.max(0,hr+d);else if(k==='ex')ex=Math.max(0,ex+d);else if(k==='sd')sd=false;else if(cart[k]){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];}sum();}
 document.querySelectorAll('.xq button[data-x]').forEach(b=>b.onclick=()=>change(b.dataset.x,+b.dataset.d));
 document.getElementById('xsd').onclick=()=>{sd=!sd;sum();};
+document.getElementById('w5').addEventListener('change',e=>{document.getElementById('gq').style.display=/Wedding|Event/.test(e.target.value)?'':'none';});
 const tq=document.getElementById('tagq'),hd=document.getElementById('w4');
 document.querySelectorAll('[name=sharing]').forEach(r=>r.onchange=()=>{tq.style.display=r.value.startsWith('No')?'none':'';});
 document.querySelectorAll('[name=tag]').forEach(r=>r.onchange=()=>{hd.style.display=r.value==='Yes'?'':'none';});
