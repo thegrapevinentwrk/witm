@@ -292,6 +292,7 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 
 .seemore{gap:14px}.seemore a.ic{text-decoration:none!important;display:inline-flex;padding:2px!important;color:#2E2936!important}
 .seemore a.ic svg{width:22px;height:22px;display:block}
+#witm .plform .hint{font-size:13px;color:#6B6478;margin:0 0 6px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -374,6 +375,14 @@ select{-webkit-appearance:none;appearance:none;color:inherit;background-repeat:n
 <div class="q"><label class="l" for="w7">Start time</label><input id="w7" type="time" name="time"></div>
 <div class="q"><label class="l" for="w10">Roughly how long do you need me?</label><input id="w10" type="text" name="duration" placeholder="e.g. 3 hours" autocomplete="off"></div>
 <div class="q"><label class="l" for="w8">Location <span class="req">*</span></label><input id="w8" type="text" name="location" placeholder="Area or venue" autocomplete="off" required><div class="err">Enter where the shoot is</div></div>
+<div class="q rq" data-group><span class="l">Is this shoot for a business? <span class="req">*</span></span>
+<label class="rd"><input type="radio" name="is_business" value="Yes"> Yes</label>
+<label class="rd"><input type="radio" name="is_business" value="No"> No</label>
+<div class="err">Please choose one</div></div>
+<div id="bizq" style="display:none"><div class="q"><label class="l" for="w11">Business name</label><input id="w11" type="text" name="business" autocomplete="organization"></div>
+<div class="q rq"><span class="l">Would you like to be considered for a feature on The GrapeVine?</span><p class="hint">The GrapeVine features local Manchester businesses vouched for by real customers.</p>
+<label class="rd"><input type="radio" name="tgv_feature" value="Yes"> Yes, consider me</label>
+<label class="rd"><input type="radio" name="tgv_feature" value="Not right now" checked> Not right now</label></div></div>
 <div class="q rq" data-group><span class="l">Can I post photos from your shoot on my page? <span class="req">*</span></span>
 <label class="rd"><input type="radio" name="sharing" value="Yes, any photos"> Yes, any photos</label>
 <label class="rd"><input type="radio" name="sharing" value="Faceless photos only"> Faceless photos only (no faces shown)</label>
@@ -692,6 +701,7 @@ function change(k,d){if(k==='hr')hr=Math.max(0,hr+d);else if(k==='ex')ex=Math.ma
 document.querySelectorAll('.xq button[data-x]').forEach(b=>b.onclick=()=>change(b.dataset.x,+b.dataset.d));
 document.getElementById('xsd').onclick=()=>{sd=!sd;sum();};
 document.getElementById('w5').addEventListener('change',e=>{document.getElementById('gq').style.display=/Wedding|Event/.test(e.target.value)?'':'none';});
+document.querySelectorAll('[name=is_business]').forEach(r=>r.onchange=()=>{document.getElementById('bizq').style.display=r.value==='Yes'?'':'none';});
 const tq=document.getElementById('tagq'),hd=document.getElementById('w4');
 document.querySelectorAll('[name=sharing]').forEach(r=>r.onchange=()=>{tq.style.display=r.value.startsWith('No')?'none':'';});
 document.querySelectorAll('[name=tag]').forEach(r=>r.onchange=()=>{hd.style.display=r.value==='Yes'?'':'none';});
